@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nonton Film Seru</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:16px}
+.poster{height:220px;border-radius:16px;background:linear-gradient(135deg,#3a0ca3,#f72585);display:flex;flex-direction:column;align-items:center;justify-content:center}
+button{width:100%;padding:18px;margin-top:14px;border:0;border-radius:14px;font-size:19px;font-weight:bold}
+#btnIklan{background:#ffb703;color:#111}
+#btnPlay{background:#555;color:#bbb}
+#btnPlay.aktif{background:#e50914;color:#fff}
+#player{display:none;margin-top:14px;background:#000;border-radius:14px;padding:60px 10px}
+#iklanContoh{display:none;position:fixed;inset:0;background:#000;z-index:9;padding-top:35vh}
+.bar{height:10px;background:#333;margin:20px;border-radius:6px;overflow:hidden}
+#isiBar{height:100%;width:0;background:#ffb703}
+.film{background:#222;padding:14px;margin-top:10px;border-radius:12px;text-align:left}
+</style></head><body>
+<h2>🎬 Nonton Film Seru</h2>
+<div class="poster"><h2 id="judul">Film Contoh 1</h2><p>Durasi 1 jam 45 menit</p></div>
+<button id="btnIklan" onclick="tontonIklan()">▶ Tonton 1 Iklan Dulu</button>
+<button id="btnPlay" disabled onclick="putar()">🔒 PLAY Terkunci</button>
+<p id="pesan">Tonton iklan sampai habis, tombol PLAY baru bisa dipilih.</p>
+<div id="player"><h3>▶ Film Diputar Di Sini</h3><p>Player contoh</p></div>
+<div class="film" onclick="pilih('Film Contoh 1')">🎞 Film Contoh 1</div>
+<div class="film" onclick="pilih('Film Contoh 2')">🎞 Film Contoh 2</div>
+<div class="film" onclick="pilih('Film Contoh 3')">🎞 Film Contoh 3</div>
+<p style="color:#888;font-size:13px">Nonton by bow<br>
+<a style="color:#ffb703" href="https://t.me/CekKhodamIDBot">Cek Khodam</a> |
+<a style="color:#ffb703" href="https://t.me/JadiPDFBot">JadiPDF</a></p>
+<div id="iklanContoh"><h2>📺 Iklan Contoh</h2>
+<p id="hitung">Selesai dalam 10 detik, jangan ditutup</p>
+<div class="bar"><div id="isiBar"></div></div></div>
+<script>
+const BLOCK_ID = "GANTI_BLOCK_ID_KAMU";
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
+function kunci(){
+  const b=document.getElementById('btnPlay');
+  b.disabled=true;b.classList.remove('aktif');b.textContent='🔒 PLAY Terkunci';
+  document.getElementById('player').style.display='none';
+  document.getElementById('btnIklan').style.display='block';
+  document.getElementById('pesan').textContent='Tonton iklan sampai habis, tombol PLAY baru bisa dipilih.';
+}
+function buka(){
+  const b=document.getElementById('btnPlay');
+  b.disabled=false;b.classList.add('aktif');b.textContent='▶ PLAY - Putar Film';
+  document.getElementById('btnIklan').style.display='none';
+  document.getElementById('pesan').textContent='✅ Iklan selesai, film terbuka. Silakan klik PLAY.';
+}
+function pilih(j){document.getElementById('judul').textContent=j;kunci();}
+function putar(){document.getElementById('player').style.display='block';}
+function tontonIklan(){
+  if(BLOCK_ID!=="GANTI_BLOCK_ID_KAMU"&&window.Adsgram){
+    window.Adsgram.init({blockId:BLOCK_ID}).show()
+      .then(buka)
+      .catch(()=>{document.getElementById('pesan').textContent='Iklan belum selesai, tonton sampai akhir ya.';});
+  }else{
+    const kotak=document.getElementById('iklanContoh');kotak.style.display='block';
+    let sisa=10;
+    const t=setInterval(()=>{
+      sisa--;
+      document.getElementById('hitung').textContent='Selesai dalam '+sisa+' detik, jangan ditutup';
+      document.getElementById('isiBar').style.width=((10-sisa)*10)+'%';
+      if(sisa<=0){clearInterval(t);kotak.style.display='none';buka();}
+    },1000);
+  }
+}
+</script></body></html>
