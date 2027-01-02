@@ -12,7 +12,7 @@ button{width:100%;padding:18px;margin-top:14px;border:0;border-radius:14px;font-
 #btnPlay{background:#555;color:#bbb}
 #btnPlay.aktif{background:#e50914;color:#fff}
 #player{display:none;margin-top:14px;background:#000;border-radius:14px;padding:60px 10px}
-#iklanContoh{display:none;position:fixed;inset:0;background:#000;z-index:9;padding-top:35vh}
+#tunggu{display:none;position:fixed;inset:0;background:#000;z-index:9;padding-top:35vh}
 .bar{height:10px;background:#333;margin:20px;border-radius:6px;overflow:hidden}
 #isiBar{height:100%;width:0;background:#ffb703}
 .film{background:#222;padding:14px;margin-top:10px;border-radius:12px;text-align:left}
@@ -29,8 +29,8 @@ button{width:100%;padding:18px;margin-top:14px;border:0;border-radius:14px;font-
 <p style="color:#888;font-size:13px">Nonton by bow<br>
 <a style="color:#ffb703" href="https://t.me/CekKhodamIDBot">Cek Khodam</a> |
 <a style="color:#ffb703" href="https://t.me/JadiPDFBot">JadiPDF</a></p>
-<div id="iklanContoh"><h2>📺 Iklan Contoh</h2>
-<p id="hitung">Selesai dalam 10 detik, jangan ditutup</p>
+<div id="tunggu"><h2>⏳ Iklan Lagi Kosong</h2>
+<p id="hitung">Film dibuka dalam 10 detik, jangan ditutup</p>
 <div class="bar"><div id="isiBar"></div></div></div>
 <script>
 const BLOCK_ID = "69340";
@@ -50,20 +50,30 @@ function buka(){
 }
 function pilih(j){document.getElementById('judul').textContent=j;kunci();}
 function putar(){document.getElementById('player').style.display='block';}
+function tunggu10(){
+  const kotak=document.getElementById('tunggu');kotak.style.display='block';
+  let sisa=10;
+  const t=setInterval(()=>{
+    sisa--;
+    document.getElementById('hitung').textContent='Film dibuka dalam '+sisa+' detik, jangan ditutup';
+    document.getElementById('isiBar').style.width=((10-sisa)*10)+'%';
+    if(sisa<=0){clearInterval(t);kotak.style.display='none';buka();}
+  },1000);
+}
 function tontonIklan(){
-  if(BLOCK_ID!=="GANTI_BLOCK_ID_KAMU"&&window.Adsgram){
+  if(window.Adsgram){
     window.Adsgram.init({blockId:BLOCK_ID}).show()
       .then(buka)
-      .catch(()=>{document.getElementById('pesan').textContent='Iklan belum selesai, tonton sampai akhir ya.';});
+      .catch((e)=>{
+        const ket=((e&&e.description)||'').toLowerCase();
+        if(ket.includes('no ads')||ket.includes('not available')||ket.includes('no fill')){
+          tunggu10();
+        }else{
+          document.getElementById('pesan').textContent='Iklan belum selesai, tonton sampai akhir ya.';
+        }
+      });
   }else{
-    const kotak=document.getElementById('iklanContoh');kotak.style.display='block';
-    let sisa=10;
-    const t=setInterval(()=>{
-      sisa--;
-      document.getElementById('hitung').textContent='Selesai dalam '+sisa+' detik, jangan ditutup';
-      document.getElementById('isiBar').style.width=((10-sisa)*10)+'%';
-      if(sisa<=0){clearInterval(t);kotak.style.display='none';buka();}
-    },1000);
+    tunggu10();
   }
 }
 </script></body></html>
