@@ -65,8 +65,7 @@ function tontonIklan(){
     window.Adsgram.init({blockId:BLOCK_ID}).show()
       .then(buka)
       .catch((e)=>{
-        const ket=((e&&e.description)||'').toLowerCase();
-        if(ket.includes('no ads')||ket.includes('not available')||ket.includes('no fill')){
+        if(e&&e.error){
           tunggu10();
         }else{
           document.getElementById('pesan').textContent='Iklan belum selesai, tonton sampai akhir ya.';
@@ -76,4 +75,3 @@ function tontonIklan(){
     tunggu10();
   }
 }
-</script></body></html>
